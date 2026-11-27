@@ -49,7 +49,7 @@ import { useRouter } from 'vue-router'
 
 const  router = useRouter()
 // 表单数据 —— 演示数据写死，不调用接口
-const form = ref({ username: 'admin', password: 'admin123' })
+const form = ref({ username: 'jin', password: '123456' })
 
 // 按钮加载状态 —— 静态绑定，始终为 false
 const loading = ref(false)

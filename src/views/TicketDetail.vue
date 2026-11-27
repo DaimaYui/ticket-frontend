@@ -3,7 +3,7 @@
     <el-card v-loading="loading">
         <div v-if="ticket">
             <!-- 顶部返回行 -->
-            <el-page-header style="margin-bottom: 16px">
+            <el-page-header icon="ArrowLeft" style="margin-bottom: 16px" @back="router.back()">
                 <template #content>
                     <span style="font-size: 18px; font-weight: 600">工单 #{{ ticket.id }} - {{ ticket.title }}</span>
                 </template>
@@ -78,10 +78,13 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { getTicket, updateTicket } from '../api/ticket'
 
 const route = useRoute()
+
+// 路由实例，用于返回上一页
+const router = useRouter()
 
 // 状态/分类 中文映射
 const statusLabel = { PENDING: '待处理', PROCESSING: '处理中', RESOLVED: '已解决', CLOSED: '已关闭' }

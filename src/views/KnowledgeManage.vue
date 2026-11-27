@@ -80,9 +80,17 @@ const onDelete = async (id) => {
   ElMessage.success('已删除')
 }
 
-// 数据写死，不调用接口
+// 加载知识库列表
 const load = async () => {
-  loading.value = false
+  loading.value = true
+  try {
+    const res = await listKnowledge()
+    list.value = res
+  } catch (error) {
+    ElMessage.error('加载知识库失败')
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(async () => {

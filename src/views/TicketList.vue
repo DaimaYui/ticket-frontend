@@ -51,7 +51,7 @@
       <el-table-column prop="createTime" label="提交时间" width="180" />
       <el-table-column label="操作" width="120">
         <template #default="{ row }">
-          <el-button size="small">详情</el-button>
+          <el-button @click="onDetail(row)" size="small" >详情</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -70,7 +70,11 @@
 
 <script setup>
 import { reactive, ref,onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { listTicket } from '../api/ticket'
+
+// 路由实例，用于跳转工单详情
+const router = useRouter()
 
 // 搜索表单：status 单选，dateRange 为 [开始日期, 结束日期]（YYYY-MM-DD）
 const query = reactive({ status: '', dateRange: [] })
@@ -113,6 +117,11 @@ const onReset = () => {
   onSearch()
 }
 
+// 详情：跳转到详情页，传递工单 ID
+const onDetail = (row) => {
+  router.push(`/ticket/${row.id}`)
+}
+
 // 加载列表
 const load = async () => {
   loading.value = true
@@ -125,7 +134,7 @@ const load = async () => {
         dateFrom,
         dateTo
     })
-    list.value = res?.list || []
+    list.value = res?.tickets || []
     total.value = res?.total || 0
 
   }finally{
